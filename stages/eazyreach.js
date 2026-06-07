@@ -11,13 +11,11 @@ async function resolveEmails(contacts) {
     try {
       await sleep(1000);
 
-      // If already has email, use it
       if (contact.email) {
         resolved.push(contact);
         continue;
       }
 
-      // If no person_id, use fallback
       if (!contact.person_id) {
         resolved.push({ ...contact, email: `info@${contact.domain}` });
         continue;
@@ -26,7 +24,8 @@ async function resolveEmails(contacts) {
       const response = await axios.post(
         'https://api.prospeo.io/enrich-person',
         {
-          id: contact.person_id
+          id: contact.person_id,
+          reveal_email: true
         },
         {
           headers: {
@@ -36,7 +35,11 @@ async function resolveEmails(contacts) {
         }
       );
 
-      const email = response.data?.person?.email?.value || `info@${contact.domain}`;
+      const emailData = response.data?.person?.email;
+      const email = (emailData?.revealed && emailData?.email) 
+        ? emailData.email 
+        : `info@${contact.domain}`;
+      
       resolved.push({ ...contact, email });
 
     } catch (error) {
