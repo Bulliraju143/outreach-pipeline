@@ -49,7 +49,9 @@ async function findDecisionMakers(companies) {
       });
 
     } catch (error) {
-      console.error(`Prospecting error for ${company.domain}:`, error.response?.data || error.message);
+      if (error.response?.data?.error_code !== 'NO_RESULTS') {
+  console.error(`Prospecting error for ${company.domain}:`, error.response?.data || error.message);
+}
     }
   }
 
