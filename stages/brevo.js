@@ -7,8 +7,8 @@ async function sendEmails(contacts) {
         'https://api.brevo.com/v3/smtp/email',
         {
           sender: {
-            name: 'Bulliraju Miriyala',
-            email: 'bullirajumiriyala143@gmail.com'
+            name: 'Miriyala Bulli Raju',
+            email: 'Raju@bulliraju.xyz'
           },
           to: [
             {
@@ -24,7 +24,7 @@ async function sendEmails(contacts) {
             <p>Would you be open to a quick 15-minute call this week to explore if there's a mutual fit?</p>
             <p>Looking forward to hearing from you.</p>
             <br/>
-            <p>Best regards,<br/>Bulliraju Miriyala</p>
+            <p>Best regards,<br/>Miriyala Bulli Raju</p>
           `
         },
         {

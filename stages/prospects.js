@@ -9,7 +9,7 @@ async function findDecisionMakers(companies) {
 
   for (const company of companies) {
     try {
-      await sleep(1500);
+      await sleep(4000);
 
       const response = await axios.post(
         'https://api.prospeo.io/search-person',
